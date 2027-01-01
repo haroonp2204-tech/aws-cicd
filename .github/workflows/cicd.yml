@@ -3,7 +3,7 @@ on:
     push:
         branches:
             - main
-        pull_request:
+    pull_request:
             branches:
                 - main
 jobs:
@@ -72,17 +72,11 @@ jobs:
 
             - name: Build project
               run: npm run build 
-            - name: Check build output
-              run: |
-                echo "Current directory:"
-                pwd
-                echo "Repository files:"
-                ls -la
-                echo "Project files:"
-                ls -la ./project1
-                echo "Build output:"
-                find ./project1 -maxdepth 5 -type d -name browser
-                find ./project1 -maxdepth 4 -type d -name dist        
+            - name: Upload build artifact
+              uses: actions/upload-artifact@v4
+              with:
+                name: angular-build
+                path: project1/dist/project1/browser/        
     deploy:
         needs: [lint, test, build]
         runs-on: ubuntu-latest
@@ -93,6 +87,12 @@ jobs:
             - name: Checkout code
               uses: actions/checkout@v2
 
+            - name: Download build artifact
+              uses: actions/download-artifact@v4
+              with:
+                name: angular-build
+                path: project1/dist/project1/browser/
+
             - name: Set up AWS CLI
               uses: aws-actions/configure-aws-credentials@v1
               with:
@@ -101,4 +101,4 @@ jobs:
                   aws-region:  ${{ secrets.AWS_REGION }}
 
             - name: Deploy to AWS
-              run: aws s3 sync ./project1/dist/project1/browser s3://${{ secrets.S3_BUCKET_NAME }} --delete
+              run: aws s3 sync ./dist/project1/browser s3://${{ secrets.S3_BUCKET_NAME }} --delete
