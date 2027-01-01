@@ -71,7 +71,18 @@ jobs:
               run: npm install
 
             - name: Build project
-              run: npm run build         
+              run: npm run build 
+            - name: Check build output
+              run: |
+                echo "Current directory:"
+                pwd
+                echo "Repository files:"
+                ls -la
+                echo "Project files:"
+                ls -la ./project1
+                echo "Build output:"
+                find ./project1 -maxdepth 5 -type d -name browser
+                find ./project1 -maxdepth 4 -type d -name dist        
     deploy:
         needs: [lint, test, build]
         runs-on: ubuntu-latest
