@@ -24,7 +24,7 @@ jobs:
             - name: Run linter
               run: npm run lint
     test:
-        need: [lint]
+        needs: [lint]
         runs-on: ubuntu-latest
         defaults:
                 run:
