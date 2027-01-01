@@ -9,6 +9,9 @@ on:
 jobs:
     lint:
         runs-on: ubuntu-latest
+        defaults:
+                run:
+                  working-directory: ./project1
         steps:
             - name: Checkout code
               uses: actions/checkout@v2
@@ -18,7 +21,7 @@ jobs:
               with:
                 node-version: '24'
                 cache: 'npm'
-                cache-dependency-path: proj/package-lock.json
+                cache-dependency-path: project1/package-lock.json
 
             - name: Install dependencies
               run: npm install
